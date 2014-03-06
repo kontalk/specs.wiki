@@ -1,4 +1,4 @@
-### **What is Kontalk**
+## **What is Kontalk**
 
 Kontalk is an effort to write an instant messaging system - primarly designed for embedded devices, especially smartphones. Though currently there is only an Android Client, it aims to be cross-platform compatible. iOS, Symbian and even a desktop client will be developed (developers wanted!).
 
