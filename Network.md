@@ -1,6 +1,6 @@
 ## Who are we ##
 
-We are the founders and developers of the Kontalk network and we currently run the main server (prime.kontalk.net) on our own expenses. [Donations]([http://www.kontalk.net/) are welcome :)
+We are the founders and developers of the Kontalk network and we currently run the main server (prime.kontalk.net) on our own expenses. [Donations](http://www.kontalk.net/) are welcome :)
 
 
 ## The network ##
