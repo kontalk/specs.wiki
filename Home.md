@@ -1,1 +1,1 @@
-Welcome to the specs wiki!
+This wiki contains some pages common to all repositories, protocol specifications and information about the *kontalk.net* network.
