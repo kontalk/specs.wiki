@@ -141,7 +141,7 @@ Server will assign an ID to the message and, if the message is accepted, it will
 When a client receives the message, it needs to acknowledge it.
 
 ```xml
-<message from='alice@example.com' to='bob@example.com'>
+<message id='H-2' from='alice@example.com' to='bob@example.com'>
   <received xmlns='urn:xmpp:server-receipts' id='MESSAGE-ID'>
 </message>
 ```
@@ -149,8 +149,8 @@ When a client receives the message, it needs to acknowledge it.
 Server will reply with an ack.
 
 ```xml
-<message from='bob@example.com' to='alice@example.com'>
-  <ack xmlns='urn:xmpp:server-receipts' id='MESSAGE-ID'>
+<message id='H-3' from='bob@example.com' to='alice@example.com'>
+  <ack xmlns='urn:xmpp:server-receipts'>
 </message>
 ```
 
