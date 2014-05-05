@@ -142,6 +142,14 @@ When a client receives the message, it needs to acknowledge it.
 
 ```xml
 <message from='alice@example.com' to='bob@example.com'>
+  <received xmlns='urn:xmpp:server-receipts' id='MESSAGE-ID'>
+</message>
+```
+
+Server will reply with an ack.
+
+```xml
+<message from='bob@example.com' to='alice@example.com'>
   <ack xmlns='urn:xmpp:server-receipts' id='MESSAGE-ID'>
 </message>
 ```
@@ -154,7 +162,7 @@ Now the server will send a delivery receipt to the sender's client.
 </message>
 ```
 
-As always, clients need to acknowledge that, this time by using the delivery receipt stanza ID.
+Clients need to acknowledge that, this time by using the delivery receipt stanza ID.
 
 ```xml
 <message from='alice@example.com' to='bob@example.com'>
