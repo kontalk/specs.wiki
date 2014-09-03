@@ -1,11 +1,11 @@
 ## **What is XMPP?**
 > The Extensible Messaging and Presence Protocol (XMPP) is an open technology for real-time communication, which powers a wide range of applications including instant messaging, presence, multi-party chat, voice and video calls, collaboration, lightweight middleware, content syndication, and generalized routing of XML data.
 
-Shortly, XMPP is a protocol and a set of rules for routing XML messages. It's extensible, it's standard, and it's widely supported by the community and industry.
+Shortly, XMPP is a protocol for routing XML messages. It's extensible, it's standard, and it's widely supported by the community and industry.
 
 ## **Why XMPP?**
 
-Mainly because it's a standard: this will bring many benefits, one of them is clients will be easier to develop. Also it will be possible to chat with other Jabber users (e.g. GTalk).
+Mainly because it's a standard and easily extensible: this will bring many benefits, one of them is clients will be easier to develop. It will also be possible to chat with other Jabber users (e.g. GTalk).
 
 ## **Not 100% compliant**
 
@@ -25,4 +25,4 @@ Many XMPP extensions are defined for various aspects of chat security: message e
 
 ## **How soon?**
 
-Kontalk 3.0 (XMPP) is currently alpha. Both server and Android client source code can be found on our repositories. If you feel brave enough you may go to the Downloads page and try the latest alpha.
+Kontalk 3.0 (XMPP) is currently beta. Both server and Android client source code can be found on our repositories. Beta versions are available on our mirrors, on Google Play beta channel and F-Droid.
