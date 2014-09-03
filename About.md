@@ -14,6 +14,6 @@ The Kontalk network can continue running even if just one of the servers is up. 
 
 All data exchanged inside the Kontalk network is encrypted, and user IDs are always hashed, so that even the server owners cannot retrieve the phone number of a user.
 
-## **Web of Trust**
+## **By the community, for the community**
 
-The Kontalk network of servers is public: anyone can join with their own server. A server is untrusted at the beginning. By means of a voting system - based on strong asymmetric encryption - and by working actively in the network, it can become a trusted server and get more privileges.
+The Kontalk network is public: anyone can join with their own server. The final aim of this project is to created a network of servers managed by volunteers around the world and funded by donations and sponsorships.
