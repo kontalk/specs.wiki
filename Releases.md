@@ -5,7 +5,7 @@ All releases are listed in the releases section of every repository.
 
 Packages are uploaded also to the following mirrors:
 
-* http://www.kontalk.org/files/ hosted on prime.kontalk.net
+* http://www.kontalk.org/files/ hosted on beta.kontalk.net
 * https://kontalk.raunz.name/files/ kindly offered by Christian Braun
 
 ***
