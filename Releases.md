@@ -1,4 +1,9 @@
-All releases are listed in the releases section of every repository. Packages are uploaded also to the following mirrors.
+All releases are listed in the releases section of every repository.
+
+* [Android client](/kontalk/androidclient/releases)
+* [XMPP server](/kontalk/xmppserver/releases)
+
+Packages are uploaded also to the following mirrors:
 
 * http://www.kontalk.org/files/ hosted on prime.kontalk.net
 * https://kontalk.raunz.name/files/ kindly offered by Christian Braun
