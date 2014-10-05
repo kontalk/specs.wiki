@@ -24,6 +24,8 @@ http://copyninja.info/blog/kontalk-messaging.html
 
 http://oldpapyrus.wordpress.com/2014/02/22/kontalk/
 
+http://www.vividatellus.net/index.php/news/43-kontalk
+
 ***
 
 ### Forum/Discussion groups ###
