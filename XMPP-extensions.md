@@ -118,7 +118,7 @@ Currently, only GCM is supported.
 
 ## Server receipts ##
 
-This is an extension to [XEP-0184: Message Delivery Receipts](http://xmpp.org/extensions/xep-0184.html), allowing clients and servers to be more safe when delivering messages and also to provide a reliable delivery receipt system.
+This is an extension to [XEP-0184: Message Delivery Receipts](http://xmpp.org/extensions/xep-0184.html), allowing clients and servers to be safer when delivering messages and also to provide a reliable delivery receipt system.
 In this case we decided to use a non-custom namespace URI `urn:xmpp:server-receipts`.
 
 When sending a message, a client can ask for server-managed delivery confirmation by adding a receipt request.
