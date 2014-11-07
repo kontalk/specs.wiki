@@ -26,6 +26,8 @@ http://oldpapyrus.wordpress.com/2014/02/22/kontalk/
 
 http://www.vividatellus.net/index.php/news/43-kontalk
 
+http://barrapunto.com/article.pl?sid=14%2F11%2F07%2F118202
+
 ***
 
 ### Forum/Discussion groups ###
