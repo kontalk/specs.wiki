@@ -103,73 +103,16 @@ When clients want to know more about the service, server replies with supported 
 
 In this case, the node attribute contains the GCM sender ID that clients must use in order to obtain a registration ID.
 
-After registering with Google Cloud Messaging, client must send a presence stanza to advertise its registration ID.
+After registering with Google Cloud Messaging, client must register with the push component to advertise its registration ID.
 
 ```xml
-<presence>
-  <status>...</status>
-  ...
-  <c xmlns='http://www.kontalk.org/extensions/presence#push' provider='gcm'>REGISTRATION-ID</c>
-</presence>
+<iq to='push@example.com' type='set'>
+  <register xmlns='http://kontalk.org/extensions/presence#push' provider='gcm'>REGISTRATION-ID</register>
+</iq>
 ```
 
 Currently, only GCM is supported.
 
-
-## Server receipts ##
-
-This is an extension to [XEP-0184: Message Delivery Receipts](http://xmpp.org/extensions/xep-0184.html), allowing clients and servers to be safer when delivering messages and also to provide a reliable delivery receipt system.
-In this case we decided to use a non-custom namespace URI `urn:xmpp:server-receipts`.
-
-When sending a message, a client can ask for server-managed delivery confirmation by adding a receipt request.
-
-```xml
-<message id='H-1' from='alice@example.com' to='bob@example.com'>
-  <body>Hello world!</body>
-  ...
-  <request xmlns='urn:xmpp:server-receipts'>
-</message>
-```
-
-Server will assign an ID to the message and, if the message is accepted, it will reply with a sent receipt using the same stanza ID.
-
-```xml
-<message id='H-1' from='alice@example.com' to='bob@example.com'>
-  <sent xmlns='urn:xmpp:server-receipts' id='MESSAGE-ID'>
-</message>
-```
-
-When a client receives the message, it needs to acknowledge it.
-
-```xml
-<message id='H-2' from='alice@example.com' to='bob@example.com'>
-  <received xmlns='urn:xmpp:server-receipts' id='MESSAGE-ID'>
-</message>
-```
-
-Server will reply with an ack.
-
-```xml
-<message id='H-3' from='bob@example.com' to='alice@example.com'>
-  <ack xmlns='urn:xmpp:server-receipts'>
-</message>
-```
-
-Now the server will send a delivery receipt to the sender's client.
-
-```xml
-<message id='H-2' from='bob@example.com' to='alice@example.com'>
-  <received xmlns='urn:xmpp:server-receipts' id='MESSAGE-ID'>
-</message>
-```
-
-Clients need to acknowledge that, this time by using the delivery receipt stanza ID.
-
-```xml
-<message from='alice@example.com' to='bob@example.com'>
-  <ack xmlns='urn:xmpp:server-receipts' id='STANZA-ID'>
-</message>
-```
 
 ## Public-key presence subscription extension ##
 
@@ -183,12 +126,6 @@ When a user wants to subscribe to someone else's presence, it sends a presence w
   </pubkey>
 </presence>
 ```
-
-
-## Presence unsubscription ##
-Because Kontalk has a live subscription system (that is, subscription is requested on demand), a presence stanza of type unsubscribe has the effect to just "unwatch" a user.
-
-**This feature needs serious work: it breaks compatibility with RFC 6121 because unsubscribe means that a user will be removed from the roster. A possible solution to this would be to implement a filter in the s2s component which will filter out unsubscribed presence stanzas if the watched user is still in the whitelist of the requester.**
 
 ## Kontalk in-band registration ([XEP-0077](http://xmpp.org/extensions/xep-0077.html)) ##
 
