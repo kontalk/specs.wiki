@@ -1,6 +1,6 @@
 The XMPP protocol and the XEPs lack a few things that we needed in order to better integrate with a mobile environment. Here we describe the modifications we made to a few XEPs and the new XEPs we would like to propose to the XMPP Council.
 
-Our aim is to better outline these extensions and make them standard XEPs. Until then, we will have to use custom XML namespaces (an exception is for server receipts).
+Our aim is to better outline these extensions and make them standard XEPs. Until then, we will have to use custom XML namespaces.
 
 
 ## File upload ##
