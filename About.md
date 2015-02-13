@@ -8,11 +8,11 @@ Kontalk is an effort to write an instant messaging system - primarly designed fo
 
 ## **Distributed network**
 
-The Kontalk network can continue running even if just one of the servers is up. The network itself is designed to not allow any single point of failure and it protects itself from broken servers.
+The Kontalk network can continue running even if just one of the servers is up. If a server is dismissed, ~~you can move your account to another one in the network easily~~ (still work in progress).
 
 ## **Security**
 
-All data exchanged inside the Kontalk network is encrypted, and user IDs are always hashed, so that even the server owners cannot retrieve the phone number of a user.
+All data exchanged inside the Kontalk network is encrypted, and user IDs are always hashed. PGP enforced encryption is used for message contents and all attachments.
 
 ## **By the community, for the community**
 
