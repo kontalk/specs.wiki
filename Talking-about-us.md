@@ -28,6 +28,8 @@ http://www.vividatellus.net/index.php/news/43-kontalk
 
 http://barrapunto.com/article.pl?sid=14%2F11%2F07%2F118202
 
+https://blogs.fsfe.org/h2/2015/02/23/secure-texting-part-ii/
+
 ***
 
 ### Forum/Discussion groups ###
