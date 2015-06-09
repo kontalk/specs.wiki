@@ -30,6 +30,9 @@ http://barrapunto.com/article.pl?sid=14%2F11%2F07%2F118202
 
 https://blogs.fsfe.org/h2/2015/02/23/secure-texting-part-ii/
 
+http://www.pionero.it/2015/06/09/kontalk-messenger-alternativa-open-source-whatsapp/
+
+
 ***
 
 ### Forum/Discussion groups ###
