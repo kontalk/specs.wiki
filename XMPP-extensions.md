@@ -59,7 +59,7 @@ Server replies with information about the service. It actually depends on the se
 
 ## File information in Out of Band Data ([XEP-0066](http://xmpp.org/extensions/xep-0066.html)) ##
 
-As a hint, we added two attributes to the url tag:
+As a hint, we added three attributes to the url tag:
 
   * **type** - supposed MIME type of data
   * **length** - supposed length of data in bytes
