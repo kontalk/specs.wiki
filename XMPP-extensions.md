@@ -1,0 +1,1 @@
+We moved this page [to the repository](https://github.com/kontalk/specs/blob/master/README.md).
