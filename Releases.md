@@ -1,7 +1,7 @@
 All releases are listed in the releases section of every repository.
 
 * [Android client](/kontalk/androidclient/releases)
-* [XMPP server](/kontalk/xmppserver/releases)
+* [XMPP server](/kontalk/tigase-extension/releases)
 
 Packages are uploaded also to the following mirrors:
 
