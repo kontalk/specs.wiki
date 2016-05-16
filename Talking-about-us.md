@@ -69,4 +69,4 @@ https://github.com/nylira/prism-break/issues/631
 
 https://github.com/nylira/prism-break/issues/276
 
-http://de.pluspedia.org/wiki/Kontalk
+https://de.wikipedia.org/wiki/Kontalk
