@@ -12,11 +12,7 @@ The result may not contain all the desired fields. In case fields are missing, t
 # Functions
 ## Contact management
 ### contacts
-Get a list of all contacts, containing their ID, name, status message and seconds since last activity.
-
-A lastActivity value of 0 means the user is currently active.
-
-The picture has to be requested in another request, as it is most likely too large.
+Get a list of all contacts.
 
 Example request:
 ```
@@ -28,21 +24,15 @@ Example response:
 {
     "command": "contacts",
     "result": [{
-        "id": "johndoe@beta.kontalk.net",
-        "name": "John Doe",
-        "status": "",
-        "lastActivity": 0
+        "id": "johndoe@beta.kontalk.net"
     }, {
-        "id": "foobar@beta.kontalk.net",
-        "name": "Foobar",
-        "status": "Foobarring it up",
-        "lastActivity": 15
+        "id": "foobar@beta.kontalk.net"
     }]
 }
 ```
 
 ### contact/*id*
-Get the contact info for a single user
+Get all info of a single user
 
 Example request:
 ```
@@ -57,7 +47,46 @@ Example response:
         "id": "johndoe@beta.kontalk.net",
         "name": "John Doe",
         "status": "",
+        "picture": <base64-encoded image>,
         "lastActivity": 0
+    }
+}
+```
+
+### contact/*id*/name
+Get the name of a contact.
+
+Example request:
+```
+contact/johndoe@beta.kontalk.net/name
+```
+
+Example response:
+```
+{
+    "command": "contact",
+    "result": {
+        "id": "johndoe@beta.kontalk.net",
+        "name": "John Doe"
+    }
+}
+```
+
+### contact/*id*/status
+Get the status of a contact.
+
+Example request:
+```
+contact/johndoe@beta.kontalk.net/status
+```
+
+Example response:
+```
+{
+    "command": "contact",
+    "result": {
+        "id": "johndoe@beta.kontalk.net",
+        "status": "The name is Doe. John, Doe."
     }
 }
 ```
@@ -79,3 +108,81 @@ Example response:
         "picture": <base64-encoded image>
     }
 }
+
+### contact/*id*/lastActivity
+Get the amount of minutes since last activity of a contact.
+
+If lastActivity is 0, the contact is currently active.
+
+Example request:
+```
+contact/johndoe@beta.kontalk.net/lastActivity
+```
+
+Example response:
+```
+{
+    "command": "contact",
+    "result": {
+        "id": "johndoe@beta.kontalk.net",
+        "lastActivity": 9
+    }
+}
+```
+
+## Conversation management
+### conversations
+Get a list of all conversations.
+
+Example request:
+```
+GET conversations
+```
+
+Example response:
+```
+{
+    "command": "conversations",
+    "result": [{
+        "id": "johndoe@beta.kontalk.net",
+    }, {
+        "id": "kittenloversanonymous",
+    }]
+}
+```
+
+### conversation/*id*
+Get all info of a single conversation.
+
+Example request:
+```
+conversation/kittenloversanonymous
+```
+
+Example response:
+```
+{
+    "command": "conversation",
+    "result": {
+        "id": "kittenloversanonymous",
+        "name": "Kitten Lovers Anonymous",
+        "type": "group",
+        "participants": [{
+            "id": "johndoe@beta.kontalk.net",
+            "role": "member"
+        }, {
+            "id": "foobar@beta.kontalk.net",
+            "role": "admin"
+        },
+        "messages": [{
+            "from": "foobar@beta.kontalk.net",
+            "content": "Welcome to my group!",
+            "timestamp": 1464386320
+        }, {
+            "from": "johndoe@beta.kontalk.net",
+            "content": "Thanks!",
+            "timestamp": 1464386340
+        }]
+    }
+}
+```
