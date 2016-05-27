@@ -73,7 +73,7 @@ contact/johndoe@beta.kontalk.net/picture
 Example response:
 ```
 {
-    "command": "contactPicture",
+    "command": "contact",
     "result": {
         "id": "johndoe@beta.kontalk.net",
         "picture": <base64-encoded image>
