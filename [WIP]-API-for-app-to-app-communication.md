@@ -108,6 +108,7 @@ Example response:
         "picture": <base64-encoded image>
     }
 }
+```
 
 ### contact/*id*/lastActivity
 Get the amount of minutes since last activity of a contact.
@@ -136,7 +137,7 @@ Get a list of all conversations.
 
 Example request:
 ```
-GET conversations
+conversations
 ```
 
 Example response:
