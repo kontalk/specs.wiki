@@ -7,9 +7,9 @@ The request format will be reasonably RESTful. All communication is asynchronous
 
 While this documentation talks about example requests and responses, the responses may also be sent either from the Android client when something changes (to send an update to the web client), or from the web client to the Android client to change something. The web client should assume that the info has not been changed until it receives the same response back from the Android client.
 
-The result, either due to a specific request or when received, may not contain all the desired fields. In case fields are missing, the web client is expected to only update the given fields in its own internal data and leave the other fields unmodified.
+The content, either due to a specific request or when received due to a partial change, may not contain all the desired fields. In case fields are missing, the web client is expected to only update the given fields in its own internal data and leave the other fields unmodified. A field should only be removed if the response explicitly contains null for this field.
 
-The API will always return JSON, containing the command and result. If binary data has to be sent, it will be base-64 encoded.
+The API will always return JSON, containing the command and content. If binary data has to be sent, it will be base-64 encoded.
 
 API functions that cannot be explicitly requested will lack an example request in the documentation.
 
@@ -48,7 +48,7 @@ Example response:
 ```
 {
     "command": "me",
-    "result": {
+    "content": {
         "id": "me@beta.kontalk.net"
         "name": "Mario",
     }
@@ -67,7 +67,7 @@ Example response:
 ```
 {
     "command": "me",
-    "result": {
+    "content": {
         "id": "me@beta.kontalk.net"
         "status": "It's a me, Mario!",
     }
@@ -106,7 +106,7 @@ Example response:
 ```
 {
     "command": "contacts",
-    "result": [{
+    "content": [{
         "id": "johndoe@beta.kontalk.net"
     }, {
         "id": "foobar@beta.kontalk.net"
@@ -148,7 +148,7 @@ Example response:
 ```
 {
     "command": "contact",
-    "result": {
+    "content": {
         "id": "johndoe@beta.kontalk.net",
         "name": "John Doe"
     }
@@ -167,7 +167,7 @@ Example response:
 ```
 {
     "command": "contact",
-    "result": {
+    "content": {
         "id": "johndoe@beta.kontalk.net",
         "status": "The name is Doe. John, Doe."
     }
@@ -186,7 +186,7 @@ Example response:
 ```
 {
     "command": "contact",
-    "result": {
+    "content": {
         "id": "johndoe@beta.kontalk.net",
         "picture": <base64-encoded image>
     }
@@ -207,7 +207,7 @@ Example response:
 ```
 {
     "command": "contact",
-    "result": {
+    "content": {
         "id": "johndoe@beta.kontalk.net",
         "lastActivity": 9
     }
@@ -241,7 +241,7 @@ Example response:
 ```
 {
     "command": "conversations",
-    "result": [{
+    "content": [{
         "id": "johndoe@beta.kontalk.net",
     }, {
         "id": "kittenloversanonymous",
@@ -263,7 +263,7 @@ Example response:
 ```
 {
     "command": "conversation",
-    "result": {
+    "content": {
         "id": "kittenloversanonymous",
         "name": "Kitten Lovers Anonymous",
         "type": "group",
@@ -307,7 +307,7 @@ Example response:
 ```
 {
     "command": "conversation",
-    "result": {
+    "content": {
         "id": "kittenloversanonymous",
         "name": "Kitten Lovers Anonymous"
     }
@@ -328,7 +328,7 @@ Example response:
 ```
 {
     "command": "conversation",
-    "result": {
+    "content": {
         "id": "kittenloversanonymous",
         "name": "group"
     }
@@ -347,7 +347,7 @@ Example response:
 ```
 {
     "command": "conversation",
-    "result": {
+    "content": {
         "id": "kittenloversanonymous",
         "picture": <base64-encoded image>
     }
@@ -368,7 +368,7 @@ Example response:
 ```
 {
     "command": "conversation",
-    "result": {
+    "content": {
         "id": "kittenloversanonymous",
         "participants": [{
             "id": "johndoe@beta.kontalk.net",
@@ -395,24 +395,89 @@ Example response:
 ```
 {
     "command": "conversation",
-    "result": {
+    "content": {
         "id": "kittenloversanonymous",
         "messages": [{
             "from": "foobar@beta.kontalk.net",
-            "type": "text/plain",
+            "type": "text/1464439731
+            "sent": 1464386320
+            "received": 1464386320
             "content": "Welcome to my group!",
-            "timestamp": 1464386320
         }, {
             "from": "foobar@beta.kontalk.net",
             "type": "image/jpeg",
-            "data": <base64-encoded image>,
-            "timestamp": 1464386323
+            "sent": 14643863222
+            "received": 1464386323,
+            "content": <base64-encoded image>,
         }, {
             "from": "johndoe@beta.kontalk.net",
             "type": "text/plain",
-            "content": "Thanks!",
-            "timestamp": 1464386340
+            "sent": 1464386340,
+            "content": "Thanks!"
         }]
+    }
+}
+```
+
+### Conversation removal
+Remove a conversation. In a single conversation, this is equivalent to pressing "Delete chat" on the Android client. In a group conversation, this leaves and deletes the chat.
+
+Example response:
+```
+{
+    "command": "conversation",
+    "action": "remove",
+    "content": {
+        "id": "kittenloversanonymous"
+    }
+}
+```
+
+## Message management
+### message
+Send or receive a chat message.
+
+The id is an unique id for each message. If a message with this ID already exists, the received fields need to be updated.
+
+When the web client sends a message to the Android client, it should not send an id or pending/sent/received timestamp.
+
+Example response:
+```
+{
+    "command": "message",
+    "content": {
+        "id": 7,
+        "conversation": "kittenloversanonymous",
+        "from": "me@beta.kontalk.net",
+        "type": "text/plain",
+        "pending": 1464439720
+        "content": "That's a cute picture"
+    }
+}
+```
+
+Example response upon successful sent:
+```
+{
+    "command": "message",
+    "content": {
+        "id": 7,
+        "pending": null,
+        "sent": 1464439721
+    }
+}
+```
+
+### Message removal
+Remove a message.
+
+Example response:
+```
+{
+    "command": "message",
+    "action": "remove",
+    "content": {
+        "id": 7
     }
 }
 ```
