@@ -11,7 +11,7 @@ The result, either due to a specific request or when received, may not contain a
 
 The API will always return JSON, containing the command and result. If binary data has to be sent, it will be base-64 encoded.
 
-API functions that cannot be explicitly requested, but can be received at any time, are documented with an [R] (Receive-only) prefix.
+API functions that cannot be explicitly requested will lack an example request in the documentation.
 
 # Functions
 ## User management
@@ -214,7 +214,7 @@ Example response:
 }
 ```
 
-### [R] Contact removal
+### Contact removal
 Remove a contact.
 
 Example response:
