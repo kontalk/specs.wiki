@@ -3,20 +3,103 @@
 This page describes the desired API. It is still an early work in progress and will change through time.
 
 # General notes
-The request format will be reasonably RESTful. All communication is asynchronous. When the web client requests information, it may be returned at any time. The Android client is also allowed to send responses without the web client requesting it (if it wants to notify the web client of changes), the web client is expected to apply changes on receiving them.
+The request format will be reasonably RESTful. All communication is asynchronous. When the web client requests information, it may be returned at any time or never. The web client should not expect an answer to each request.
+
+While this documentation talks about example requests and responses, the responses may also be sent either from the Android client when something changes (to send an update to the web client), or from the web client to the Android client to change something. The web client should assume that the info has not been changed until it receives the same response back from the Android client.
+
+The result, either due to a specific request or when received, may not contain all the desired fields. In case fields are missing, the web client is expected to only update the given fields in its own internal data and leave the other fields unmodified.
 
 The API will always return JSON, containing the command and result. If binary data has to be sent, it will be base-64 encoded.
 
-The result may not contain all the desired fields. In case fields are missing, the web client is expected to only update the given fields in its own internal data.
+API functions that cannot be explicitly requested, but can be received at any time, are documented with an [R] (Receive-only) prefix.
 
 # Functions
+## User management
+### me
+Get all information about the user.
+
+Example request:
+```
+me
+```
+
+Example response:
+```
+{
+    "command": "me",
+    "result": {
+        "id": "me@beta.kontalk.net"
+        "name": "Mario",
+        "status": "It's a me, Mario!",
+        "picture": <base64-encode picture>
+    }
+}
+```
+
+### me/name
+Get the name of the user.
+
+Example request:
+```
+me/name
+```
+
+Example response:
+```
+{
+    "command": "me",
+    "result": {
+        "id": "me@beta.kontalk.net"
+        "name": "Mario",
+    }
+}
+```
+
+### me/status
+Get the status message of the user.
+
+Example request:
+```
+me/status
+```
+
+Example response:
+```
+{
+    "command": "me",
+    "result": {
+        "id": "me@beta.kontalk.net"
+        "status": "It's a me, Mario!",
+    }
+}
+```
+
+### me/picture
+Get the picture of the user.
+
+Example request:
+```
+me/picture
+```
+
+Example response:
+```
+{
+    "command": "me",
+    "result": {
+        "id": "me@beta.kontalk.net"
+        "picture": <base64-encode picture>
+    }
+}
+```
+
 ## Contact management
 ### contacts
 Get a list of all contacts.
 
 Example request:
 ```
-GET contacts
+contacts
 ```
 
 Example response:
@@ -131,6 +214,19 @@ Example response:
 }
 ```
 
+### [R] Contact removal
+Remove a contact.
+
+Example response:
+```
+{
+    "command": "contact",
+    "action": "remove",
+    "result": {
+        "id": "johndoe@beta.kontalk.net"
+    }
+}
+
 ## Conversation management
 ### conversations
 Get a list of all conversations.
@@ -155,6 +251,8 @@ Example response:
 ### conversation/*id*
 Get all info of a single conversation.
 
+The list of messages is limited to the last 25(?) messages. This should allow the user to have a basic idea of what the conversation was about, without allowing a malicious web client to extract the whole conversation history.
+
 Example request:
 ```
 conversation/kittenloversanonymous
@@ -168,6 +266,7 @@ Example response:
         "id": "kittenloversanonymous",
         "name": "Kitten Lovers Anonymous",
         "type": "group",
+        "picture": <base64-encoded image>,
         "participants": [{
             "id": "johndoe@beta.kontalk.net",
             "role": "member"
@@ -177,10 +276,139 @@ Example response:
         },
         "messages": [{
             "from": "foobar@beta.kontalk.net",
+            "type": "text/plain",
             "content": "Welcome to my group!",
             "timestamp": 1464386320
         }, {
+            "from": "foobar@beta.kontalk.net",
+            "type": "image/jpeg",
+            "data": <base64-encoded image>,
+            "timestamp": 1464386323
+        }, {
             "from": "johndoe@beta.kontalk.net",
+            "type": "text/plain",
+            "content": "Thanks!",
+            "timestamp": 1464386340
+        }]
+    }
+}
+```
+
+### conversation/*id*/name
+Get the name of a single conversation. In one-on-one conversations, this is the same as the name of the contact.
+
+Example request:
+```
+conversation/kittenloversanonymous/name
+```
+
+Example response:
+```
+{
+    "command": "conversation",
+    "result": {
+        "id": "kittenloversanonymous",
+        "name": "Kitten Lovers Anonymous"
+    }
+}
+```
+
+### conversation/*id*/type
+Get the type of a single conversation.
+
+Returns "group" for group conversations and "single" for one-on-one conversations.
+
+Example request:
+```
+conversation/kittenloversanonymous/type
+```
+
+Example response:
+```
+{
+    "command": "conversation",
+    "result": {
+        "id": "kittenloversanonymous",
+        "name": "group"
+    }
+}
+```
+
+### conversation/*id*/picture
+Get the picture of a single conversation. In one-on-one conversations, this is the same as the contact picture.
+
+Example request:
+```
+conversation/kittenloversanonymous/picture
+```
+
+Example response:
+```
+{
+    "command": "conversation",
+    "result": {
+        "id": "kittenloversanonymous",
+        "picture": <base64-encoded image>
+    }
+}
+```
+
+### conversation/*id*/participants
+Get the list of participants of a single conversation.
+
+If this is not a group chat, no response will be given.
+
+Example request:
+```
+conversation/kittenloversanonymous/participants
+```
+
+Example response:
+```
+{
+    "command": "conversation",
+    "result": {
+        "id": "kittenloversanonymous",
+        "participants": [{
+            "id": "johndoe@beta.kontalk.net",
+            "role": "member"
+        }, {
+            "id": "foobar@beta.kontalk.net",
+            "role": "admin"
+        }
+    }
+}
+```
+
+### conversation/*id*/messages
+Get the list of messages of a single conversation.
+
+The list of messages is limited to the last 25(?) messages. This should allow the user to have a basic idea of what the conversation was about, without allowing a malicious web client to extract the whole conversation history.
+
+Example request:
+```
+conversation/kittenloversanonymous/messages
+```
+
+Example response:
+```
+{
+    "command": "conversation",
+    "result": {
+        "id": "kittenloversanonymous",
+        "messages": [{
+            "from": "foobar@beta.kontalk.net",
+            "type": "text/plain",
+            "content": "Welcome to my group!",
+            "timestamp": 1464386320
+        }, {
+            "from": "foobar@beta.kontalk.net",
+            "type": "image/jpeg",
+            "data": <base64-encoded image>,
+            "timestamp": 1464386323
+        }, {
+            "from": "johndoe@beta.kontalk.net",
+            "type": "text/plain",
             "content": "Thanks!",
             "timestamp": 1464386340
         }]
