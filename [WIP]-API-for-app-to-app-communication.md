@@ -14,6 +14,25 @@ The API will always return JSON, containing the command and content. If binary d
 API functions that cannot be explicitly requested will lack an example request in the documentation.
 
 # Functions
+## Version management
+### version
+Get the API version used.
+
+Example request:
+```
+version
+```
+
+Example response:
+```
+{
+    "command": "version",
+    "content": {
+        "api": 1
+    }
+}
+```
+
 ## User management
 ### me
 Get all information about the user.
