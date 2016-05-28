@@ -28,7 +28,7 @@ Example response:
 {
     "command": "me",
     "result": {
-        "id": "me@beta.kontalk.net"
+        "id": "me@beta.kontalk.net",
         "name": "Mario",
         "status": "It's a me, Mario!",
         "picture": <base64-encode picture>
@@ -49,8 +49,8 @@ Example response:
 {
     "command": "me",
     "content": {
-        "id": "me@beta.kontalk.net"
-        "name": "Mario",
+        "id": "me@beta.kontalk.net",
+        "name": "Mario"
     }
 }
 ```
@@ -68,8 +68,8 @@ Example response:
 {
     "command": "me",
     "content": {
-        "id": "me@beta.kontalk.net"
-        "status": "It's a me, Mario!",
+        "id": "me@beta.kontalk.net",
+        "status": "It's a me, Mario!"
     }
 }
 ```
@@ -87,7 +87,7 @@ Example response:
 {
     "command": "me",
     "result": {
-        "id": "me@beta.kontalk.net"
+        "id": "me@beta.kontalk.net",
         "picture": <base64-encode picture>
     }
 }
@@ -242,9 +242,9 @@ Example response:
 {
     "command": "conversations",
     "content": [{
-        "id": "johndoe@beta.kontalk.net",
+        "id": "johndoe@beta.kontalk.net"
     }, {
-        "id": "kittenloversanonymous",
+        "id": "kittenloversanonymous"
     }]
 }
 ```
@@ -274,22 +274,24 @@ Example response:
         }, {
             "id": "foobar@beta.kontalk.net",
             "role": "admin"
-        },
+        }],
         "messages": [{
             "from": "foobar@beta.kontalk.net",
             "type": "text/plain",
-            "content": "Welcome to my group!",
-            "timestamp": 1464386320
+            "sent": 1464386320,
+            "received": 1464386320,
+            "content": "Welcome to my group!"
         }, {
             "from": "foobar@beta.kontalk.net",
             "type": "image/jpeg",
-            "data": <base64-encoded image>,
-            "timestamp": 1464386323
+            "sent": 14643863222,
+            "received": 1464386323,
+            "content": <base64-encoded image>
         }, {
             "from": "johndoe@beta.kontalk.net",
             "type": "text/plain",
-            "content": "Thanks!",
-            "timestamp": 1464386340
+            "sent": 1464386340,
+            "content": "Thanks!"
         }]
     }
 }
@@ -399,16 +401,16 @@ Example response:
         "id": "kittenloversanonymous",
         "messages": [{
             "from": "foobar@beta.kontalk.net",
-            "type": "text/1464439731
-            "sent": 1464386320
-            "received": 1464386320
-            "content": "Welcome to my group!",
+            "type": "text/plain",
+            "sent": 1464386320,
+            "received": 1464386320,
+            "content": "Welcome to my group!"
         }, {
             "from": "foobar@beta.kontalk.net",
             "type": "image/jpeg",
-            "sent": 14643863222
+            "sent": 14643863222,
             "received": 1464386323,
-            "content": <base64-encoded image>,
+            "content": <base64-encoded image>
         }, {
             "from": "johndoe@beta.kontalk.net",
             "type": "text/plain",
@@ -450,7 +452,7 @@ Example response:
         "conversation": "kittenloversanonymous",
         "from": "me@beta.kontalk.net",
         "type": "text/plain",
-        "pending": 1464439720
+        "pending": 1464439720,
         "content": "That's a cute picture"
     }
 }
