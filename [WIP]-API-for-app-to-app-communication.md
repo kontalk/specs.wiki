@@ -226,6 +226,7 @@ Example response:
         "id": "johndoe@beta.kontalk.net"
     }
 }
+```
 
 ## Conversation management
 ### conversations
