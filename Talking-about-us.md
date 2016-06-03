@@ -34,6 +34,8 @@ http://www.pionero.it/2015/06/09/kontalk-messenger-alternativa-open-source-whats
 
 http://punto-informatico.it/4301479/PI/News/crittografia-un-problema-globale.aspx
 
+https://blogs.fsfe.org/h2/2016/05/31/why-privacy-is-more-than-crypto/
+
 
 ***
 
