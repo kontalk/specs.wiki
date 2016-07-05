@@ -351,6 +351,6 @@ Example notification:
         "received": 1464439721,
         "content": "Absolutely definitely!"
     },
-    "id": 1
+    "id": null
 }
 ```
