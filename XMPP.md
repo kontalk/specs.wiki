@@ -16,7 +16,3 @@ We are developing some extensions to the XMPP protocol that we needed for Kontal
 ## Security
 
 Many XMPP extensions are defined for various aspects of chat security: message encryption, encrypted channels, and so on. All of them requires client-side setup by the user and some prior information exchange between clients in order to work. Our XMPP extensions define some simple methods, safe enough for messaging.
-
-## How soon?
-
-Kontalk 3.0 (XMPP) is currently beta. Both server and Android client source code can be found on our repositories. Beta versions are available on our mirrors, on Google Play beta channel and F-Droid.
