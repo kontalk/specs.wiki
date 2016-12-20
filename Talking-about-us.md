@@ -36,6 +36,8 @@ http://punto-informatico.it/4301479/PI/News/crittografia-un-problema-globale.asp
 
 https://blogs.fsfe.org/h2/2016/05/31/why-privacy-is-more-than-crypto/
 
+http://www.madamasr.com/en/2016/12/19/feature/society/signal-unstable-alternatives-to-the-encrypted-messaging-application/
+
 
 ***
 
