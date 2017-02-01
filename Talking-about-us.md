@@ -59,6 +59,8 @@ http://www.sb-innovation.de/f34/whatsapp-alternative-kontalk-30509/
 
 https://bitcointalk.org/index.php?topic=412244
 
+https://www.reddit.com/r/privacy/comments/5r9ufi/why_is_nobody_talking_about_kontalk/
+
 ***
 
 ### Social networks ###
